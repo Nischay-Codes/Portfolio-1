@@ -1,0 +1,173 @@
+/* Tailwind CSS Directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   CUSTOM BASE STYLES
+   ============================================ */
+
+@layer base {
+  /* Smooth scrolling for the entire page */
+  html {
+    scroll-behavior: smooth;
+    /* Used by JS smooth-scroll helper + anchor offsets */
+    --nav-height: 88px;
+    scroll-padding-top: var(--nav-height);
+  }
+
+  /* Dark theme body */
+  body {
+    @apply bg-dark-950 text-white font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-500/50 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-500;
+  }
+
+  /* Selection color */
+  ::selection {
+    @apply bg-primary-500/30 text-white;
+  }
+
+  #hero {
+    scroll-margin-top: var(--nav-height);
+  }
+}
+
+/* ============================================
+   REUSABLE COMPONENT CLASSES
+   ============================================ */
+
+@layer components {
+  /* Glassmorphism card */
+  .glass {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 via-accent-purple to-accent-cyan bg-clip-text text-transparent;
+  }
+
+  /* Animated gradient background */
+  .gradient-bg {
+    @apply bg-gradient-to-r from-primary-500 via-accent-purple to-accent-cyan bg-[length:200%_200%] animate-gradient;
+  }
+
+  /* Glow effect */
+  .glow {
+    @apply shadow-[0_0_20px_rgba(99,102,241,0.3)];
+  }
+
+  .glow-hover {
+    @apply hover:shadow-[0_0_30px_rgba(99,102,241,0.5)] transition-shadow duration-300;
+  }
+
+  /* Section container - premium spacing */
+  .section {
+    @apply py-24 md:py-28 lg:py-32 px-4 md:px-8 lg:px-16 max-w-7xl mx-auto;
+    scroll-margin-top: var(--nav-height);
+  }
+
+  /* Section title styling - improved hierarchy */
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold mb-6 tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-dark-400 text-base md:text-lg leading-relaxed max-w-3xl mx-auto;
+  }
+
+  /* Button styles - enhanced with better spacing and states */
+  .btn-primary {
+    @apply px-7 py-3.5 bg-primary-500 hover:bg-primary-600 rounded-lg font-semibold 
+           transition-all duration-300 hover:scale-105 active:scale-95 glow-hover;
+  }
+
+  .btn-secondary {
+    @apply px-7 py-3.5 bg-transparent border-2 border-primary-500 hover:bg-primary-500/10 
+           rounded-lg font-semibold transition-all duration-300 hover:border-primary-400;
+  }
+
+  /* Floating animation for decorative elements */
+  .float {
+    @apply animate-float;
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-xl;
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Custom blur for glassmorphism */
+  .blur-glass {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* Text shadow for headings */
+  .text-shadow {
+    text-shadow: 0 0 40px rgba(99, 102, 241, 0.5);
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Blinking cursor for typing animation */
+  .animate-blink {
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+}
