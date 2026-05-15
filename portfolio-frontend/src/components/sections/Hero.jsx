@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { scrollToHash } from '../../utils/scroll'
-import contentService from '../../services/contentService'
+import { CONTENT } from '../../data/content'
 import { PROFILE } from '../../data/profile'
+import { SMOOTH_EASE } from '../../utils/sectionMotion'
 
 /**
  * Hero Section Component
@@ -20,28 +21,11 @@ const Hero = () => {
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
   
-  // Hero content state
-  const [heroTagline, setHeroTagline] = useState(PROFILE.heroTagline)
+  // Hero content
+  const heroTagline = CONTENT.heroTagline
 
   // Roles to cycle through
   const roles = PROFILE.heroRoles
-
-  // Fetch hero content from API
-  useEffect(() => {
-    const fetchHeroContent = async () => {
-      try {
-        const content = await contentService.getContentByKey('hero_tagline')
-        if (content && content.value) {
-          setHeroTagline(content.value)
-        }
-      } catch (error) {
-        console.error('Failed to fetch hero content:', error)
-        // Keep default on error
-      }
-    }
-
-    fetchHeroContent()
-  }, [])
 
   // Stable particles (avoid Math.random() during render)
   const particles = useMemo(() => {
@@ -90,7 +74,7 @@ const Hero = () => {
     return () => clearTimeout(timeout)
   }, [displayText, isDeleting, currentRoleIndex, roles])
 
-  // Animation variants
+  // Animation variants with improved easing
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -109,7 +93,7 @@ const Hero = () => {
       y: 0,
       transition: {
         duration: 0.8,
-        ease: [0.6, -0.05, 0.01, 0.99],
+        ease: SMOOTH_EASE,
       },
     },
   }
@@ -224,6 +208,11 @@ const Hero = () => {
             backgroundSize: '50px 50px',
           }}
         />
+
+        {/* Floating geometric outlines and soft blur accents */}
+        <div className="absolute top-10 left-12 w-28 h-28 rounded-full border border-accent-purple/20 opacity-70 blur-sm animate-float" />
+        <div className="absolute right-12 top-28 w-32 h-32 rounded-[28px] border-2 border-accent-cyan/20 opacity-65 animate-[slowRotate_22s_linear_infinite]" />
+        <div className="absolute left-1/2 top-1/4 -translate-x-1/2 w-60 h-60 bg-white/5 rounded-full blur-3xl opacity-55 animate-[float_14s_ease-in-out_infinite]" />
       </div>
 
       {/* Main Content */}

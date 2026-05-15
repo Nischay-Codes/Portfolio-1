@@ -1,7 +1,44 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { SECTION_EASE, SECTION_INVIEW, sectionHeaderTransition } from '../../utils/sectionMotion'
-import skillService from '../../services/skillService'
+import {
+  Code2,
+  Database,
+  Cpu,
+  Box,
+  Cloud,
+  Zap,
+  Leaf,
+  Server,
+  GitBranch,
+  Mail,
+  Monitor,
+  Layers,
+  Activity,
+  HardDrive,
+  Package,
+  Wand2,
+} from 'lucide-react'
+import { SECTION_EASE, SECTION_INVIEW, sectionHeaderTransition, SMOOTH_EASE, premiumHoverCard, premiumHoverTransition, progressVariants } from '../../utils/sectionMotion'
+import { SKILLS } from '../../data/skills'
+
+const ICON_MAP = {
+  Code2,
+  Database,
+  Cpu,
+  Box,
+  Cloud,
+  Zap,
+  Leaf,
+  Server,
+  GitBranch,
+  Mail,
+  Monitor,
+  Layers,
+  Activity,
+  HardDrive,
+  Package,
+  Wand2,
+}
 
 /**
  * Skills Section Component
@@ -15,48 +52,24 @@ const Skills = () => {
   const sectionRef = useRef(null)
   const isInView = useInView(sectionRef, SECTION_INVIEW)
 
-  // Active category filter
   const [activeCategory, setActiveCategory] = useState('all')
-  const [skills, setSkills] = useState([])
-  const [loading, setLoading] = useState(true)
+  const skills = SKILLS
 
   // Categories for filtering
   const categories = [
     { id: 'all', label: 'All Skills' },
     { id: 'frontend', label: 'Frontend' },
     { id: 'backend', label: 'Backend' },
-    { id: 'tools', label: 'Tools' },
+    { id: 'database', label: 'Database' },
+    { id: 'ai_data', label: 'AI/Data' },
+    { id: 'tools', label: 'DevOps/Tools' },
+    { id: 'cs', label: 'CS Fundamentals' },
   ]
-
-  // Fetch skills from API
-  useEffect(() => {
-    const fetchSkills = async () => {
-      try {
-        setLoading(true)
-        const data = await skillService.getSkills()
-        // Sort by display_order, then by name
-        const sorted = data.sort((a, b) => {
-          if (a.display_order !== b.display_order) {
-            return a.display_order - b.display_order
-          }
-          return a.name.localeCompare(b.name)
-        })
-        setSkills(sorted)
-      } catch (error) {
-        console.error('Failed to fetch skills:', error)
-        setSkills([])
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchSkills()
-  }, [])
 
   // Filter skills based on active category
   const filteredSkills = activeCategory === 'all'
     ? skills
-    : skills.filter(skill => skill.category === activeCategory)
+    : skills.filter((skill) => skill.category === activeCategory)
 
   // Animation variants
   const containerVariants = {
@@ -81,17 +94,7 @@ const Skills = () => {
     },
   }
 
-  const progressVariants = {
-    hidden: { width: 0 },
-    visible: (level) => ({
-      width: `${level}%`,
-      transition: {
-        duration: 1,
-        delay: 0.3,
-        ease: SECTION_EASE,
-      },
-    }),
-  }
+  // Progress variants now imported from sectionMotion
 
   return (
     <section
@@ -162,15 +165,28 @@ const Skills = () => {
               key={skill.name}
               variants={itemVariants}
               layout
-              whileHover={{ scale: 1.02, y: -5 }}
-              className="glass p-5 group cursor-default"
+              whileHover={{ ...premiumHoverCard, scale: 1.03 }}
+              transition={premiumHoverTransition}
+              className="glass p-5 group cursor-default relative overflow-hidden border border-white/5 hover:border-primary-500/30 transition-colors duration-300 shadow-lg hover:shadow-2xl hover:shadow-primary-500/10"
             >
+              {/* Glow effect on hover */}
+              <motion.div
+                className="absolute -inset-px bg-gradient-to-r from-primary-500/0 via-primary-500/5 to-primary-500/0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style={{ pointerEvents: 'none' }}
+              />
               {/* Skill Header */}
-              <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center justify-between mb-3 relative z-10">
                 <div className="flex items-center gap-3">
-                  <span className="text-2xl group-hover:scale-110 transition-transform duration-300">
-                    {skill.icon}
-                  </span>
+                  <motion.span
+                    className="flex items-center justify-center w-11 h-11 rounded-2xl bg-white/5 text-primary-400 group-hover:bg-primary-500/15 group-hover:text-primary-300 transition-all duration-300"
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {(() => {
+                      const Icon = ICON_MAP[skill.icon] ?? Code2
+                      return <Icon className="w-6 h-6" />
+                    })()}
+                  </motion.span>
                   <h3 className="font-semibold text-white group-hover:text-primary-400 transition-colors">
                     {skill.name}
                   </h3>
@@ -181,19 +197,19 @@ const Skills = () => {
               </div>
 
               {/* Progress Bar */}
-              <div className="h-2 bg-dark-800 rounded-full overflow-hidden">
+              <div className="h-2 bg-dark-800/50 rounded-full overflow-hidden relative z-10 backdrop-blur-sm">
                 <motion.div
                   custom={skill.level}
                   variants={progressVariants}
                   initial="hidden"
                   animate={isInView ? 'visible' : 'hidden'}
-                  className={`h-full rounded-full bg-gradient-to-r ${skill.color}`}
+                  className={`h-full rounded-full bg-gradient-to-r ${skill.color} shadow-lg shadow-primary-500/30`}
                   style={{ width: 0 }}
                 />
               </div>
 
               {/* Category Badge */}
-              <div className="mt-3 flex justify-end">
+              <div className="mt-3 flex justify-end relative z-10">
                 <span className="text-xs text-dark-500 capitalize px-2 py-1 bg-white/5 rounded">
                   {skill.category}
                 </span>
@@ -212,7 +228,7 @@ const Skills = () => {
           <p className="text-dark-400 text-sm">
             Pushing deeper on{' '}
             <span className="text-primary-400">cloud</span>,{' '}
-            <span className="text-accent-purple">system design</span>, and production-minded backend patterns.
+            <span className="text-accent-purple">system design</span>, and production-minded systems patterns.
           </p>
         </motion.div>
       </div>

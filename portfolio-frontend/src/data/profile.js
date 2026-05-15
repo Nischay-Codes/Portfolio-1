@@ -4,25 +4,39 @@
 export const PROFILE = {
   name: 'Nischay Kumar',
   shortName: 'Nischay',
-  title: 'Full-Stack Engineer + AI Systems Builder',
+  title: 'Full-Stack + AI Systems',
+  avatar: '',
   heroRoles: [
-    'Full-Stack Engineer',
-    'AI Systems Explorer',
+    'Full-Stack + AI Systems',
     'Systems Builder',
-    'Building in Public',
+    'AI-integrated applications',
+    'Production-minded engineering',
   ],
-  heroTagline:
-    'I build end-to-end systems that blend backend rigor with frontend polish—shipping real projects, experimenting with AI where it matters, and staying grounded in maintainability over hype.',
-  heroBadges: ['Java', 'PostgreSQL', 'Node.js', 'React', 'REST APIs'],
+  heroBadges: ['Java', 'PostgreSQL', 'Node.js', 'React', 'Full-Stack + AI Systems'],
   location: 'India',
   availability: 'Open to internships & collaboration',
   linkedin: 'https://www.linkedin.com/in/nischay-kumar26',
   github: 'https://github.com/Nischay-Codes',
   instagram: 'https://www.instagram.com/nischay._.kumar',
+  branding: [
+    'Full-Stack + AI Systems',
+    'Systems Builder',
+    'AI-integrated applications',
+    'Production-minded engineering',
+  ],
+  shortBio:
+    'Passionate developer focused on building scalable systems, modern web applications, and AI-integrated solutions. Strong interest in backend architecture, full-stack development, and practical engineering-focused projects.',
+  focusAreas: [
+    'Full-Stack Development',
+    'AI/ML Integration',
+    'Backend Systems',
+    'Scalable Applications',
+    'Modern UI/UX',
+  ],
   aboutIntro:
     "I'm Nischay Kumar—a full-stack engineer who builds complete systems from databases to UIs. I care about understanding end-to-end behavior: data integrity, API design, performance under load, and interfaces that respect the user.",
   aboutBody:
-    "I built strong foundations in Java and backend systems, then expanded into full-stack work and AI integration. I use problem-solving frameworks (DSA, system design) as tools for shipping, not for interview performance. My focus: maintainable code, clear data flows, APIs that don't surprise you, and UIs that feel native. I'm drawn to projects where reliability matters—education, health, safety systems—where the boring stuff (error handling, observability, testing) is actually interesting.",
+    "I built strong foundations in Java and systems engineering, then expanded into full-stack work and AI integration. I use problem-solving frameworks (DSA, system design) as tools for shipping, not for interview performance. My focus: maintainable code, clear data flows, services that don't surprise you, and UIs that feel native. I'm drawn to projects where reliability matters—education, health, safety systems—where the boring stuff (error handling, observability, testing) is actually interesting.",
   goals: [
     {
       title: 'Master end-to-end systems',
@@ -43,61 +57,9 @@ export const PROFILE = {
   ],
   achievements: [
     'Shipped 3 production-ready systems on GitHub: health monitoring (sensors → signals → UI), incident detection (CV → real-time alerts), and ERP (roles, permissions, complex workflows).',
-    'Fluent across the stack: Java & Python for systems work, Node.js + PostgreSQL for backends, React for interfaces. Choose the right tool for the problem.',
-    'Built observable, testable systems: DSA → clear data structures, backend → clean APIs, frontend → responsive UIs. Boring wins over flashy.',
-    'Self-directed architect: foundations → backend mastery → full-stack execution → AI experimentation. Each phase built on the last.',
-  ],
-  projects: [
-    {
-      id: 1,
-      title: 'Heart Rate Monitoring System',
-      description:
-        'A health-monitoring style application that captures heart-rate signals, visualizes trends, and keeps the UX simple enough to trust at a glance—focused on reliable data flow and clear feedback rather than flashy charts.',
-      technologies: ['Java', 'Sensors / signals', 'UI', 'Data handling'],
-      category: 'systems',
-      featured: true,
-      github_url: 'https://github.com/Nischay-Codes/heart-rate-monitoring-system',
-      demo_url: '',
-    },
-    {
-      id: 2,
-      title: 'Smart Accident Detection System',
-      description:
-        'An incident-oriented system concept built around detecting risky patterns and raising timely alerts—combining signal processing ideas with practical software structure so the pipeline stays understandable and testable.',
-      technologies: ['Python', 'Computer vision / signals', 'Backend logic', 'Alerts'],
-      category: 'systems',
-      featured: true,
-      github_url: 'https://github.com/Nischay-Codes/smart-accident-detection-system',
-      demo_url: '',
-    },
-    {
-      id: 3,
-      title: 'EduForge ERP System',
-      description:
-        'An ERP-style academic management build: roles, structured records, and workflows that mirror how institutions actually operate—prioritizing data integrity, modular features, and a path toward scaling as modules grow.',
-      technologies: ['Full-stack', 'PostgreSQL', 'REST', 'Business logic'],
-      category: 'web',
-      featured: true,
-      github_url: 'https://github.com/Nischay-Codes/EduForge-ERP-System',
-      demo_url: '',
-    },
-  ],
-  skills: [
-    { name: 'Java', level: 78, category: 'backend', icon: '☕', color: 'from-orange-400 to-red-500' },
-    { name: 'Advanced Java', level: 72, category: 'backend', icon: '◆', color: 'from-red-400 to-rose-600' },
-    { name: 'Python', level: 70, category: 'backend', icon: '🐍', color: 'from-emerald-400 to-green-600' },
-    { name: 'PostgreSQL', level: 66, category: 'backend', icon: '🐘', color: 'from-blue-400 to-indigo-600' },
-    { name: 'Node.js', level: 58, category: 'backend', icon: '💚', color: 'from-green-400 to-emerald-600' },
-    { name: 'Express.js', level: 56, category: 'backend', icon: '⚡', color: 'from-slate-400 to-slate-600' },
-    { name: 'REST APIs', level: 64, category: 'backend', icon: '🔌', color: 'from-violet-400 to-purple-600' },
-    { name: 'JavaScript', level: 68, category: 'frontend', icon: '🟨', color: 'from-yellow-400 to-amber-500' },
-    { name: 'HTML', level: 80, category: 'frontend', icon: '🌐', color: 'from-orange-400 to-pink-500' },
-    { name: 'CSS', level: 74, category: 'frontend', icon: '🎨', color: 'from-sky-400 to-blue-500' },
-    { name: 'React', level: 61, category: 'frontend', icon: '⚛️', color: 'from-cyan-400 to-blue-500' },
-    { name: 'Git', level: 73, category: 'tools', icon: '📦', color: 'from-orange-400 to-red-500' },
-    { name: 'Docker', level: 56, category: 'tools', icon: '🐳', color: 'from-blue-400 to-cyan-600' },
-    { name: 'Linux', level: 60, category: 'tools', icon: '🐧', color: 'from-yellow-400 to-orange-500' },
-    { name: 'AWS', level: 50, category: 'tools', icon: '☁️', color: 'from-orange-400 to-amber-500' },
+    'Fluent across the stack: Java & Python for systems work, Node.js + PostgreSQL for services, React for interfaces. Choose the right tool for the problem.',
+    'Built observable, testable systems: DSA → clear data structures, systems → clean APIs, frontend → responsive UIs. Boring wins over flashy.',
+    'Self-directed architect: foundations → systems execution → full-stack delivery → AI experimentation. Each phase built on the last.',
   ],
   journey: [
     {
@@ -105,13 +67,13 @@ export const PROFILE = {
       title: 'Full-stack & AI-integrated builds',
       company: 'Personal projects',
       description:
-        'Connecting backends to real UIs and experimenting with AI where it improves outcomes—not as decoration. Focusing on structure, tests where they matter, and deployable slices instead of endless boilerplate.',
+        'Connecting systems to real UIs and experimenting with AI where it improves outcomes—not as decoration. Focusing on structure, tests where they matter, and deployable slices instead of endless boilerplate.',
       type: 'milestone',
       icon: '🛰️',
     },
     {
       year: 'Recent',
-      title: 'Backend depth & real systems',
+      title: 'Systems depth & real delivery',
       company: 'Learning + projects',
       description:
         'Leveled up on APIs, persistence with PostgreSQL, and Linux-side workflows. Built projects that forced me to think about data integrity, error handling, and what happens when inputs are messy.',
@@ -123,7 +85,7 @@ export const PROFILE = {
       title: 'Java & program construction',
       company: 'Foundations',
       description:
-        'Moved from syntax to structure: OOP, collections, and building small programs that actually did something. This is where backend clicked—software as a system, not a snippet.',
+        'Moved from syntax to structure: OOP, collections, and building small programs that actually did something. This is where systems thinking clicked—software as a system, not a snippet.',
       type: 'work',
       icon: '☕',
     },

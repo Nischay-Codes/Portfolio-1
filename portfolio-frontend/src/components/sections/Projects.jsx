@@ -1,67 +1,35 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import projectService from '../../services/projectService'
-import { SECTION_EASE, SECTION_INVIEW, sectionHeaderTransition } from '../../utils/sectionMotion'
+import { ArrowRight, ExternalLink, GitBranch, Laptop } from 'lucide-react'
+import { SECTION_EASE, SECTION_INVIEW, sectionHeaderTransition, SMOOTH_EASE, premiumHoverCard, premiumHoverTransition } from '../../utils/sectionMotion'
 import { PROFILE } from '../../data/profile'
+import { PROJECTS } from '../../data/projects'
 
 /**
  * Projects Section Component
- * Dynamic project grid fetched from backend with:
+ * Local project grid with:
  * - Category filtering
  * - Animated cards with hover effects
  * - Featured project highlight
- * - Loading and error states
  */
 const Projects = () => {
   const sectionRef = useRef(null)
   const isInView = useInView(sectionRef, SECTION_INVIEW)
 
-  const [projects, setProjects] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
   const [activeFilter, setActiveFilter] = useState('all')
-
-  // Fetch projects on mount
-  useEffect(() => {
-    fetchProjects()
-  }, [])
-
-  const fetchProjects = async () => {
-    try {
-      setLoading(true)
-      const data = await projectService.getProjects()
-      setProjects(data)
-      setError(null)
-    } catch (err) {
-      console.error('Failed to fetch projects:', err)
-      setError('Failed to load projects. Using fallback data.')
-      // Fallback to static data if API fails
-      setProjects(getFallbackProjects())
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  // Fallback projects when API is unavailable
-  const getFallbackProjects = () =>
-    PROFILE.projects.map((p) => ({
-      ...p,
-      image_url: p.image_url ?? '',
-    }))
+  const projects = PROJECTS
 
   // Filter categories
   const categories = [
     { id: 'all', label: 'All Projects' },
     { id: 'systems', label: 'Systems / IoT' },
-    { id: 'web', label: 'Web / ERP' },
-    { id: 'mobile', label: 'Mobile' },
-    { id: 'ai', label: 'AI/ML' },
+    { id: 'web', label: 'Full-Stack Web' },
   ]
 
   // Filter projects by category
   const filteredProjects = activeFilter === 'all'
     ? projects
-    : projects.filter(project => project.category === activeFilter)
+    : projects.filter((project) => project.category === activeFilter)
 
   // Animation variants
   const containerVariants = {
@@ -142,43 +110,29 @@ const Projects = () => {
           ))}
         </motion.div>
 
-        {/* Error Message */}
-        {error && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="mb-8 p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg text-yellow-400 text-sm text-center"
-          >
-            {error}
-          </motion.div>
-        )}
-
-        {/* Loading State */}
-        {loading && (
-          <div className="flex justify-center items-center py-20">
-            <div className="w-12 h-12 border-4 border-primary-500/30 border-t-primary-500 rounded-full animate-spin" />
-          </div>
-        )}
-
-        {/* Projects Grid */}
-        {!loading && (
-          <motion.div
-            key={activeFilter}
-            variants={containerVariants}
-            initial="hidden"
-            animate={isInView ? 'visible' : 'hidden'}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
+        <motion.div
+          key={activeFilter}
+          variants={containerVariants}
+          initial="hidden"
+          animate={isInView ? 'visible' : 'hidden'}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
             {filteredProjects.map((project) => (
               <motion.div
                 key={project.id}
                 variants={cardVariants}
                 layout
-                whileHover={{ y: -12, transition: { duration: 0.3 } }}
-                className={`group relative glass overflow-hidden rounded-2xl border border-white/10 hover:border-primary-500/30 shadow-lg hover:shadow-2xl hover:shadow-primary-500/10 transition-all duration-300 ${
+                whileHover={{ ...premiumHoverCard, scale: 1.02 }}
+                transition={premiumHoverTransition}
+                className={`group relative glass overflow-hidden rounded-2xl border border-white/5 hover:border-primary-500/30 shadow-lg hover:shadow-2xl hover:shadow-primary-500/15 transition-all duration-300 ${
                   project.featured ? 'md:col-span-2 lg:col-span-1' : ''
                 }`}
               >
+                {/* Glow effect on hover */}
+                <motion.div
+                  className="absolute -inset-px bg-gradient-to-r from-primary-500/0 via-primary-500/10 to-primary-500/0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{ pointerEvents: 'none' }}
+                />
                 {/* Featured Badge */}
                 {project.featured && (
                   <div className="absolute top-4 right-4 z-20">
@@ -193,17 +147,17 @@ const Projects = () => {
                   </div>
                 )}
 
-                {/* Project Image Placeholder */}
-                <div className="relative h-48 bg-gradient-to-br from-dark-800 to-dark-900 overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary-500/15 via-accent-purple/10 to-accent-cyan/5" />
+                {/* Project Image Placeholder with zoom effect */}
+                <motion.div className="relative h-48 bg-gradient-to-br from-dark-800 to-dark-900 overflow-hidden" whileHover="hover" initial="rest" variants={{ rest: { scale: 1 }, hover: { scale: 1.05 } }} transition={{ duration: 0.4, ease: SMOOTH_EASE }}>
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary-500/15 via-accent-purple/10 to-accent-cyan/5 group-hover:from-primary-500/25 group-hover:via-accent-purple/15 transition-all duration-300" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <motion.span
+                    <motion.div
                       animate={[{ y: 0 }, { y: -8 }, { y: 0 }]}
                       transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                      className="text-5xl opacity-40"
+                      className="text-primary-400/60"
                     >
-                      💻
-                    </motion.span>
+                      <Laptop className="w-16 h-16 opacity-40" />
+                    </motion.div>
                   </div>
                   {/* Enhanced hover overlay */}
                   <motion.div
@@ -221,9 +175,7 @@ const Projects = () => {
                         whileTap={{ scale: 0.9 }}
                         className="p-4 bg-white/95 rounded-full text-primary-600 hover:bg-white transition-all shadow-lg backdrop-blur"
                       >
-                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
+                        <ExternalLink className="w-5 h-5" />
                       </motion.a>
                     )}
                     {project.github_url && (
@@ -235,16 +187,14 @@ const Projects = () => {
                         whileTap={{ scale: 0.9 }}
                         className="p-4 bg-white/95 rounded-full text-dark-950 hover:bg-white transition-all shadow-lg backdrop-blur"
                       >
-                        <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                        </svg>
+                        <GitBranch className="w-5 h-5" />
                       </motion.a>
                     )}
                   </motion.div>
-                </div>
+                </motion.div>
 
                 {/* Project Content - enhanced typography */}
-                <div className="p-7">
+                <div className="p-7 relative z-10">
                   <h3 className="text-lg md:text-xl font-bold text-white mb-3 group-hover:text-primary-400 transition-colors line-clamp-2">
                     {project.title}
                   </h3>
@@ -255,12 +205,14 @@ const Projects = () => {
                   {/* Technologies - improved styling */}
                   <div className="flex flex-wrap gap-2">
                     {project.technologies?.slice(0, 4).map((tech, index) => (
-                      <span
+                      <motion.span
                         key={index}
-                        className="px-2.5 py-1 text-xs font-medium bg-white/5 text-dark-300 rounded-md border border-white/10 hover:border-primary-500/30 transition-colors"
+                        whileHover={{ scale: 1.08, y: -2 }}
+                        transition={{ duration: 0.2 }}
+                        className="px-2.5 py-1 text-xs font-medium bg-white/5 text-dark-300 rounded-md border border-white/10 hover:border-primary-500/30 hover:bg-primary-500/10 transition-all duration-200 cursor-default"
                       >
                         {tech}
-                      </span>
+                      </motion.span>
                     ))}
                     {project.technologies?.length > 4 && (
                       <span className="px-2 py-1 text-xs text-dark-500">
@@ -272,7 +224,6 @@ const Projects = () => {
               </motion.div>
             ))}
           </motion.div>
-        )}
 
         {/* View All Button */}
         <motion.div
@@ -290,9 +241,7 @@ const Projects = () => {
             className="btn-secondary inline-flex items-center gap-2"
           >
             <span>View All on GitHub</span>
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
+            <ArrowRight className="w-4 h-4" />
           </motion.a>
         </motion.div>
       </div>

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Camera, GitBranch, Briefcase } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { scrollToHash } from '../../utils/scroll'
 import { PROFILE } from '../../data/profile'
@@ -11,9 +12,9 @@ const Footer = () => {
   const currentYear = new Date().getFullYear()
 
   const socialLinks = [
-    { name: 'GitHub', href: PROFILE.github, icon: 'GH' },
-    { name: 'LinkedIn', href: PROFILE.linkedin, icon: 'LI' },
-    { name: 'Instagram', href: PROFILE.instagram, icon: 'IG' },
+    { name: 'GitHub', href: PROFILE.github, Icon: GitBranch },
+    { name: 'LinkedIn', href: PROFILE.linkedin, Icon: Briefcase },
+    { name: 'Instagram', href: PROFILE.instagram, Icon: Camera },
   ]
 
   const handleQuickLink = (e, hash) => {
@@ -76,7 +77,7 @@ const Footer = () => {
                   whileTap={{ scale: 0.95 }}
                   className="w-10 h-10 rounded-lg bg-white/5 hover:bg-primary-500/20 border border-white/10 hover:border-primary-500/50 flex items-center justify-center text-dark-400 hover:text-primary-400 transition-all duration-300"
                 >
-                  <span className="text-xs font-bold">{social.icon}</span>
+                  <social.Icon className="w-5 h-5" />
                 </motion.a>
               ))}
             </div>

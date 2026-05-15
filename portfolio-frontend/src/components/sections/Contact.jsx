@@ -1,14 +1,14 @@
 import { useState, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import messageService from '../../services/messageService'
-import { SECTION_EASE, SECTION_INVIEW, sectionHeaderTransition } from '../../utils/sectionMotion'
+import { Camera, GitBranch, MapPin, Briefcase, Send } from 'lucide-react'
+import { SECTION_EASE, SECTION_INVIEW, sectionHeaderTransition, SMOOTH_EASE, premiumHoverTransition } from '../../utils/sectionMotion'
 import { PROFILE } from '../../data/profile'
 
 /**
  * Contact Section Component
  * Contact form with:
  * - Form validation
- * - Backend integration
+ * - Local frontend handling
  * - Success/error states
  * - Social links
  * - Animated entrance
@@ -30,9 +30,9 @@ const Contact = () => {
 
   // Social links
   const socialLinks = [
-    { name: 'GitHub', href: PROFILE.github, icon: 'GH' },
-    { name: 'LinkedIn', href: PROFILE.linkedin, icon: 'LI' },
-    { name: 'Instagram', href: PROFILE.instagram, icon: 'IG' },
+    { name: 'GitHub', href: PROFILE.github, Icon: GitBranch },
+    { name: 'LinkedIn', href: PROFILE.linkedin, Icon: Briefcase },
+    { name: 'Instagram', href: PROFILE.instagram, Icon: Camera },
   ]
 
   // Validation rules
@@ -72,7 +72,7 @@ const Contact = () => {
   }
 
   // Handle form submit
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault()
 
     if (!validateForm()) return
@@ -80,19 +80,15 @@ const Contact = () => {
     setIsSubmitting(true)
     setSubmitStatus(null)
 
-    try {
-      const result = await messageService.sendMessage(formData)
-      setSubmitStatus({ type: 'success', message: result.message })
-      // Reset form on success
-      setFormData({ name: '', email: '', subject: '', message: '' })
-    } catch (error) {
-      setSubmitStatus({
-        type: 'error',
-        message: error.response?.data?.error || 'Failed to send message. Please try again.',
-      })
-    } finally {
+    setTimeout(() => {
       setIsSubmitting(false)
-    }
+      setFormData({ name: '', email: '', subject: '', message: '' })
+      setSubmitStatus({
+        type: 'success',
+        message:
+          'This is a frontend-only portfolio demo. Please connect via LinkedIn or GitHub for inquiries.',
+      })
+    }, 600)
   }
 
   // Animation variants
@@ -113,7 +109,7 @@ const Contact = () => {
       y: 0,
       transition: {
         duration: 0.5,
-        ease: SECTION_EASE,
+        ease: SMOOTH_EASE,
       },
     },
   }
@@ -171,12 +167,12 @@ const Contact = () => {
             {/* Contact Details */}
             <motion.div variants={itemVariants} className="space-y-4">
               {[
-                { icon: '📍', label: 'Location', value: PROFILE.location },
-                { icon: '💼', label: 'Best on', value: 'LinkedIn (DMs open)' },
-                { icon: '⚙️', label: 'GitHub', value: 'github.com/Nischay-Codes' },
+                { Icon: MapPin, label: 'Location', value: PROFILE.location },
+                { Icon: Briefcase, label: 'Best on', value: 'LinkedIn (DMs open)' },
+                { Icon: GitBranch, label: 'GitHub', value: 'github.com/Nischay-Codes' },
               ].map((item, index) => (
                 <div key={index} className="flex items-center gap-4">
-                  <span className="text-2xl">{item.icon}</span>
+                  <item.Icon className="w-5 h-5 text-primary-400" />
                   <div>
                     <p className="text-dark-500 text-sm">{item.label}</p>
                     <p className="text-white font-medium">{item.value}</p>
@@ -197,14 +193,19 @@ const Contact = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1, y: -3 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="w-12 h-12 rounded-lg bg-white/5 border border-white/10 
-                             hover:border-primary-500/50 hover:bg-primary-500/10
+                    whileHover={{ scale: 1.12, y: -4 }}
+                    whileTap={{ scale: 0.92 }}
+                    transition={premiumHoverTransition}
+                    className="relative w-12 h-12 rounded-lg bg-white/5 border border-white/10 
+                             hover:border-primary-500/50 hover:bg-primary-500/15
                              flex items-center justify-center text-dark-400 hover:text-primary-400
-                             transition-all duration-300"
+                             transition-all duration-300 group shadow-lg hover:shadow-xl hover:shadow-primary-500/10 overflow-hidden"
                   >
-                    <span className="font-bold text-sm">{social.icon}</span>
+                    {/* Glow on hover */}
+                    <motion.div
+                      className="absolute -inset-1 bg-gradient-to-r from-primary-500/0 via-primary-500/20 to-primary-500/0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"
+                    />
+                    <social.Icon className="w-5 h-5 relative z-10" />
                   </motion.a>
                 ))}
               </div>
@@ -215,9 +216,9 @@ const Contact = () => {
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ ...sectionHeaderTransition(0.55), delay: 0.2 }}
+            transition={{ ...sectionHeaderTransition(0.55), delay: 0.2, ease: SMOOTH_EASE }}
           >
-            <form onSubmit={handleSubmit} className="glass p-8 space-y-6">
+            <form onSubmit={handleSubmit} className="glass p-8 space-y-6 border border-white/5 hover:border-primary-500/20 transition-colors duration-300 shadow-lg hover:shadow-xl hover:shadow-primary-500/10 rounded-2xl">
               {/* Status Message */}
               {submitStatus && (
                 <motion.div
@@ -340,9 +341,7 @@ const Contact = () => {
                 ) : (
                   <>
                     <span>Send Message</span>
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                    </svg>
+                    <Send className="w-5 h-5" />
                   </>
                 )}
               </motion.button>
